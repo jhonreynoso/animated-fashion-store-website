@@ -1,0 +1,80 @@
+---
+import { RAIL_PRODUCTS } from '../../data/products';
+import { formatPrice } from '../../lib/format';
+import { getPieceHref } from '../../lib/routes';
+import Photo from '../ui/Photo.astro';
+---
+
+<div class="scroller" data-ref="scroller">
+  <ul class="rail">
+    {RAIL_PRODUCTS.map(({ id, name, price, image, relativeHeight }) => (
+      <li class="hanger">
+        <a
+          class="garment"
+          href={getPieceHref(id)}
+          aria-label={`${name}, ${formatPrice(price)}`}
+          data-ref="garment"
+          data-product={id}
+        >
+          <Photo
+            name={image}
+            widths={[240, 360]}
+            sizes="(width < 900px) 44vw, 13vw"
+            style={`--height: ${relativeHeight}`}
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .scroller {
+    overflow: auto clip;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .rail {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: max-content;
+    min-width: 100%;
+    padding: 26px var(--page-margin) 24px;
+  }
+
+  .rail::before {
+    position: absolute;
+    inset: 38px 0 auto;
+    height: 7px;
+    background: linear-gradient(#f7f4ed, #9d9586 60%, #cdc6b8);
+    box-shadow: 0 8px 10px rgb(60 50 35 / 14%);
+    content: '';
+  }
+
+  .garment {
+    position: relative;
+    display: block;
+    transform-origin: 50% 12px;
+  }
+
+  .garment img {
+    width: auto;
+    max-width: none;
+    height: calc(var(--rail-height) * var(--height));
+    filter: drop-shadow(0 10px 12px rgb(60 50 35 / 18%));
+    transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  .garment:hover img,
+  .garment:focus-visible img {
+    translate: 0 -12px;
+  }
+
+  @media (width < 900px) {
+    .rail {
+      gap: 22px;
+    }
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import type { Product, ProductId } from '../../data/products';
+import { formatPrice } from '../../lib/format';
+import ArrowIcon from '../ui/ArrowIcon.astro';
+import Button from '../ui/Button.astro';
+import Photo from '../ui/Photo.astro';
+import SizePicker from './SizePicker.astro';
+
+interface Props {
+  product: Product & { id: ProductId };
+}
+
+const { id, name, category, price, color, material, description, image, relativeHeight } =
+  Astro.props.product;
+---
+
+<article class="detail" data-ref="detail" data-product={id} aria-label={name} hidden>
+  <div class="photo" data-ref="photo">
+    <Photo
+      name={image}
+      alt={`${name}, color ${color.name.toLowerCase()}, colgado de una percha`}
+      widths={[300]}
+      sizes="(width < 900px) 60vw, 30vw"
+      style={`--height: ${relativeHeight}`}
+    />
+  </div>
+  <form class="info" data-ref="form" novalidate>
+    <div class="intro">
+      <a class="back" href="#rail">
+        <ArrowIcon direction="left" />
+        Volver al perchero
+      </a>
+      <p class="eyebrow">{category}</p>
+      <h2 tabindex="-1">{name}</h2>
+      <p class="price">{formatPrice(price)}</p>
+    </div>
+    <p class="fabric">
+      <span class="swatch" style={`background: ${color.hex}`}></span>
+      {color.name} / {material}
+    </p>
+    <p class="description">{description}</p>
+    <SizePicker productId={id} />
+    <Button variant="accent" type="submit" class="add" data-ref="add">
+      <span data-ref="label">Añadir a la bolsa</span>
+      <ArrowIcon />
+    </Button>
+  </form>
+</article>
+
+<style>
+  .detail {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr minmax(320px, 440px);
+    gap: clamp(24px, 5vw, 90px);
+    align-items: center;
+    width: min(100%, 1240px);
+    margin: 0 auto;
+    padding: 20px var(--page-margin);
+  }
+
+  .photo {
+    justify-self: end;
+    width: max-content;
+    margin-right: clamp(0px, 5vw, 90px);
+  }
+
+  .photo img {
+    width: auto;
+    max-width: none;
+    height: calc(var(--detail-height) * var(--height));
+    filter: drop-shadow(0 18px 18px rgb(60 50 35 / 20%));
+  }
+
+  .info,
+  .intro {
+    display: grid;
+    gap: 8px;
+  }
+
+  .info {
+    gap: 14px;
+  }
+
+  .back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    min-height: 44px;
+    color: var(--color-muted);
+    font-size: 15px;
+    text-underline-offset: 4px;
+  }
+
+  .eyebrow {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+
+  .fabric {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--color-line);
+    padding-top: 14px;
+    font-weight: 500;
+  }
+
+  .swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 14%);
+  }
+
+  .description {
+    max-width: 44ch;
+    color: var(--color-muted);
+  }
+
+  .add {
+    justify-content: space-between;
+  }
+
+  @media (width < 900px) {
+    .detail {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      padding: 18px var(--page-margin) 0;
+    }
+
+    .photo {
+      justify-self: center;
+      margin: 0;
+    }
+
+    /* Always at hand while the page scrolls. */
+    .add {
+      position: sticky;
+      bottom: 14px;
+    }
+  }
+</style>
