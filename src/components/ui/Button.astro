@@ -1,0 +1,75 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'button'> {
+  variant?: 'ink' | 'accent' | 'outline';
+  size?: 'regular' | 'compact';
+  /** With an address the button is rendered as a link. */
+  href?: string;
+}
+
+const { variant = 'ink', size = 'regular', href, class: className, type, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const attributes = href ? { href } : { type: type ?? ('button' as const) };
+---
+
+<Tag class:list={['button', variant, size, className]} {...attributes} {...rest}>
+  <slot />
+</Tag>
+
+<style>
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    border: 1px solid transparent;
+    padding: 0 22px;
+    font: 600 16px / 1.1 var(--font-body);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+
+  .compact {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .accent,
+  .ink[data-state='added'] {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .accent[data-state='added'] {
+    background: var(--color-ink);
+  }
+
+  .outline {
+    border-color: currentcolor;
+  }
+
+  @media (hover: hover) {
+    .ink:hover {
+      background: var(--color-accent);
+      color: #fff;
+    }
+
+    .accent:hover,
+    .outline:hover {
+      background: var(--color-ink);
+      color: var(--color-paper);
+    }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  direction?: 'left' | 'right';
+}
+
+const { direction = 'right' } = Astro.props;
+---
+
+<svg
+  width="20"
+  height="20"
+  viewBox="0 0 20 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  aria-hidden="true"
+>
+  <path d={direction === 'right' ? 'M2 10h16M12 4l6 6-6 6' : 'M18 10H2M8 4l-6 6 6 6'}></path>
+</svg>

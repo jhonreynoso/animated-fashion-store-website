@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+
+import { getImage } from '../../lib/images';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height' | 'srcset'> {
+  /** Path inside `src/assets/images`, without extension. */
+  name: string;
+  /** Widths to generate. The browser picks one with `sizes`. */
+  widths: readonly number[];
+  sizes: string;
+}
+
+const { name, widths, alt = '', loading = 'lazy', ...rest } = Astro.props;
+const source = getImage(name);
+const available = [...widths.filter((width) => width < source.width), source.width];
+---
+
+<Image
+  src={source}
+  alt={alt}
+  widths={available}
+  quality={86}
+  loading={loading}
+  draggable="false"
+  {...rest}
+/>

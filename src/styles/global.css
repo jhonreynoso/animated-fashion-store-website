@@ -1,0 +1,110 @@
+:root {
+  --color-paper: #f5f2ec;
+  --color-paper-shade: #e6e1d7;
+  --color-ink: #1d1b18;
+  --color-muted: #655f55;
+  --color-line: #d5cec1;
+  --color-accent: #12392e;
+  --color-danger: #9c2f16;
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --page-margin: clamp(16px, 4vw, 64px);
+  --header-height: 72px;
+
+  color-scheme: light;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: clip;
+  background:
+    linear-gradient(
+        104deg,
+        transparent 18%,
+        rgb(255 255 255 / 55%) 24% 31%,
+        transparent 37% 44%,
+        rgb(255 255 255 / 40%) 49% 53%,
+        transparent 60%
+      )
+      fixed,
+    linear-gradient(160deg, var(--color-paper) 45%, var(--color-paper-shade)) fixed;
+  color: var(--color-ink);
+  font: 16px / 1.5 var(--font-body);
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h2,
+h3 {
+  font: italic 400 clamp(40px, 4.6vw, 76px) / 1 var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+h2:focus,
+h3:focus {
+  outline: none;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
