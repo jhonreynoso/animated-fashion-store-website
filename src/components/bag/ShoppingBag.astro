@@ -1,0 +1,43 @@
+---
+import Photo from '../ui/Photo.astro';
+
+const photo = { widths: [420], sizes: '(width < 900px) 230px, 23vw', loading: 'eager' } as const;
+---
+
+{/* The piece that falls is placed between the two photos, so it goes inside the bag. */}
+<div class="scene" data-section="shopping-bag" aria-hidden="true" hidden>
+  <Photo name="bag/shopping-bag" class="bag" data-ref="back" {...photo} />
+  <Photo name="bag/shopping-bag-front" class="bag front" data-ref="front" {...photo} />
+</div>
+
+<style>
+  .scene {
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .bag {
+    position: absolute;
+    z-index: 1;
+    bottom: 3svh;
+    left: 0;
+    width: clamp(220px, 23vw, 360px);
+    filter: drop-shadow(0 14px 14px rgb(30 25 15 / 22%));
+  }
+
+  .front {
+    z-index: 3;
+    filter: none;
+  }
+
+  .scene :global(.falling-piece) {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    max-width: none;
+  }
+</style>
