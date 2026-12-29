@@ -1,0 +1,44 @@
+---
+import BagView from '../components/bag/BagView.astro';
+import ShoppingBag from '../components/bag/ShoppingBag.astro';
+import LooksView from '../components/looks/LooksView.astro';
+import RailView from '../components/rail/RailView.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { SITE } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <SiteHeader />
+  <main class="views" id="content" tabindex="-1">
+    <h1 class="visually-hidden">{SITE.title}</h1>
+    <LooksView />
+    <RailView />
+    <BagView />
+  </main>
+  <ShoppingBag />
+  <p class="visually-hidden" role="status" data-ref="announcer"></p>
+</BaseLayout>
+
+<style>
+  .views {
+    display: grid;
+    align-items: center;
+    overflow-x: clip;
+    outline: none;
+  }
+
+  .views > :global([data-view]) {
+    grid-area: 1 / 1;
+  }
+
+  @media (width < 900px) {
+    .views {
+      align-items: start;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/main';
+</script>
