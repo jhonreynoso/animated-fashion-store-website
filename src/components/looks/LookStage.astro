@@ -1,0 +1,159 @@
+---
+import { FIRST_LOOK_INDEX, LOOKS } from '../../data/looks';
+import { getSlot } from '../../lib/carousel';
+import ArrowIcon from '../ui/ArrowIcon.astro';
+import IconButton from '../ui/IconButton.astro';
+import Photo from '../ui/Photo.astro';
+---
+
+<div class="stage" data-ref="stage">
+  <ul class="models">
+    {LOOKS.map(({ image, alt }, index) => {
+      const slot = getSlot(index, FIRST_LOOK_INDEX, LOOKS.length);
+      return (
+        <li
+          class="model"
+          data-ref="model"
+          data-slot={slot}
+          aria-hidden={slot === 'center' ? 'false' : 'true'}
+        >
+          <Photo
+            name={image}
+            alt={alt}
+            widths={[320, 480]}
+            sizes="(width < 900px) 210px, 27vw"
+            loading="eager"
+            fetchpriority={slot === 'center' ? 'high' : 'auto'}
+          />
+        </li>
+      );
+    })}
+  </ul>
+  <div class="controls">
+    <IconButton label="Look anterior" data-ref="previous">
+      <ArrowIcon direction="left" />
+    </IconButton>
+    <ul class="dots">
+      {LOOKS.map(({ title }, index) => (
+        <li>
+          <button
+            type="button"
+            class="dot"
+            aria-label={`Ver el look ${title}`}
+            aria-pressed={index === FIRST_LOOK_INDEX ? 'true' : 'false'}
+            data-ref="dot"
+          />
+        </li>
+      ))}
+    </ul>
+    <IconButton label="Look siguiente" data-ref="next">
+      <ArrowIcon />
+    </IconButton>
+  </div>
+</div>
+
+<style>
+  .stage {
+    container-type: inline-size;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 10px;
+    touch-action: pan-y;
+  }
+
+  .models {
+    position: relative;
+    height: clamp(360px, calc(100svh - var(--header-height) - 130px), 760px);
+  }
+
+  .model {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    height: 100%;
+    transform-origin: 50% 88%;
+    translate: -50%;
+    transition:
+      translate 0.55s cubic-bezier(0.6, 0, 0.2, 1),
+      scale 0.55s cubic-bezier(0.6, 0, 0.2, 1),
+      opacity 0.55s;
+  }
+
+  .model::after {
+    position: absolute;
+    z-index: -1;
+    inset: auto -8% -1.2%;
+    height: 4%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(60 50 35 / 26%), transparent);
+    content: '';
+  }
+
+  .model img {
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+
+  .model[data-slot='center'] {
+    z-index: 2;
+  }
+
+  .model:not([data-slot='center']) {
+    opacity: 0.55;
+    scale: 0.6;
+    cursor: pointer;
+  }
+
+  .model[data-slot='left'] {
+    translate: calc(-50% - 34cqw);
+  }
+
+  .model[data-slot='right'] {
+    translate: calc(-50% + 34cqw);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 3vw, 48px);
+  }
+
+  .dots {
+    display: flex;
+  }
+
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 44px;
+  }
+
+  .dot::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8d8678;
+    content: '';
+    transition: background 0.3s;
+  }
+
+  .dot[aria-pressed='true']::before {
+    background: var(--color-accent);
+    scale: 1.25;
+  }
+
+  @media (width < 900px) {
+    .models {
+      height: clamp(300px, 52svh, 520px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .model {
+      transition: none;
+    }
+  }
+</style>

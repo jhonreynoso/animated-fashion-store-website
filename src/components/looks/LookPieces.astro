@@ -1,0 +1,65 @@
+---
+import type { Look } from '../../data/looks';
+import { LOOKS } from '../../data/looks';
+import { formatOrdinal } from '../../lib/format';
+import PieceCard from './PieceCard.astro';
+
+interface Props {
+  look: Look;
+  index: number;
+  isActive: boolean;
+}
+
+const { look, index, isActive } = Astro.props;
+---
+
+<article class="look" data-ref="look" hidden={!isActive}>
+  <header class="heading" data-ref="heading">
+    <p class="eyebrow">
+      Look {formatOrdinal(index)} / {formatOrdinal(LOOKS.length - 1)}
+    </p>
+    <h2 tabindex="-1">{look.title}</h2>
+  </header>
+  <ul class="pieces">
+    {look.pieces.map((productId) => (
+      <PieceCard productId={productId} />
+    ))}
+  </ul>
+</article>
+
+<style>
+  .look {
+    --photo-height: clamp(220px, 42svh, 420px);
+
+    display: grid;
+    grid-area: 1 / 1;
+    gap: clamp(16px, 3svh, 32px);
+    align-content: center;
+  }
+
+  .heading {
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .pieces {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 1.4vw, 22px);
+  }
+
+  @media (width < 900px) {
+    .look {
+      --photo-height: clamp(170px, 30svh, 280px);
+
+      gap: 20px;
+    }
+  }
+</style>

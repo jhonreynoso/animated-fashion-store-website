@@ -1,0 +1,36 @@
+---
+import { FIRST_LOOK_INDEX, LOOKS } from '../../data/looks';
+import LookPieces from './LookPieces.astro';
+import LookStage from './LookStage.astro';
+---
+
+<section class="looks" data-section="looks" data-view="looks" aria-label="Looks">
+  <LookStage />
+  <div class="details">
+    {LOOKS.map((look, index) => (
+      <LookPieces look={look} index={index} isActive={index === FIRST_LOOK_INDEX} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .looks {
+    display: grid;
+    grid-template-columns: 46fr 54fr;
+    gap: clamp(20px, 3vw, 56px);
+    align-items: center;
+    padding: 22px var(--page-margin);
+  }
+
+  .details {
+    display: grid;
+  }
+
+  @media (width < 900px) {
+    .looks {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      padding: 14px var(--page-margin) 36px;
+    }
+  }
+</style>

@@ -1,0 +1,121 @@
+---
+import type { ProductId } from '../../data/products';
+import { getProduct } from '../../data/products';
+import { formatPrice } from '../../lib/format';
+import { getPieceHref } from '../../lib/routes';
+import Button from '../ui/Button.astro';
+import Photo from '../ui/Photo.astro';
+
+interface Props {
+  productId: ProductId;
+}
+
+const { id, name, price, image, relativeHeight, hasSizes } = getProduct(Astro.props.productId);
+---
+
+<li class="track">
+  <div class="card" data-ref="card">
+    <div class:list={['photo', { hanging: hasSizes }]} style={`--height: ${relativeHeight}`}>
+      <Photo
+        name={image}
+        widths={[160, 320]}
+        sizes="(width < 900px) 28vw, 14vw"
+        data-product-photo={hasSizes ? undefined : id}
+      />
+    </div>
+    <h3 class="name">{name}</h3>
+    <p class="price">{formatPrice(price)}</p>
+    {hasSizes ? (
+      <Button size="compact" href={getPieceHref(id)}>
+        <span>
+          Elegir talla
+          <span class="visually-hidden">de {name}</span>
+        </span>
+      </Button>
+    ) : (
+      <Button size="compact" data-ref="quick-add" data-product={id}>
+        <span>
+          <span data-ref="label">Añadir</span>
+          <span class="visually-hidden">{name} a la bolsa</span>
+        </span>
+      </Button>
+    )}
+  </div>
+</li>
+
+<style>
+  .track {
+    overflow: clip;
+  }
+
+  .card {
+    display: grid;
+    justify-items: center;
+  }
+
+  .card > :global(.button) {
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  .photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: var(--photo-height);
+    margin-bottom: 18px;
+  }
+
+  .hanging {
+    align-items: start;
+  }
+
+  /* Piece of rail. The hook of the hanger goes over it. */
+  .hanging::before {
+    position: absolute;
+    inset: 10px 6% auto;
+    height: 5px;
+    border-radius: 3px;
+    background: linear-gradient(#f4f0e8, #a49c8d 60%, #cfc8ba);
+    box-shadow: 0 4px 6px rgb(60 50 35 / 14%);
+    content: '';
+  }
+
+  .photo img {
+    position: relative;
+    width: auto;
+    max-width: 96%;
+    height: calc(var(--photo-height) * var(--height));
+    object-fit: contain;
+    filter: drop-shadow(0 6px 8px rgb(60 50 35 / 16%));
+  }
+
+  .hanging img {
+    object-position: top;
+  }
+
+  .name {
+    font: 600 17px / 1.25 var(--font-body);
+    letter-spacing: 0;
+    text-align: center;
+  }
+
+  .price {
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  @media (width < 900px) {
+    .name {
+      display: grid;
+      align-items: end;
+      min-height: 2.5em;
+      font-size: 15px;
+    }
+
+    .price {
+      font-size: 14px;
+    }
+  }
+</style>
