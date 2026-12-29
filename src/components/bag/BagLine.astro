@@ -1,0 +1,97 @@
+---
+import type { Product } from '../../data/products';
+import { formatPrice } from '../../lib/format';
+import Photo from '../ui/Photo.astro';
+
+interface Props {
+  product: Product;
+}
+
+const { name, color, price, image } = Astro.props.product;
+---
+
+<li class="line">
+  <Photo name={image} class="thumb" widths={[120]} sizes="64px" />
+  <div>
+    <h3 class="name">{name}</h3>
+    <p class="options">
+      {color.name}
+      <span data-ref="size"></span>
+    </p>
+    <button type="button" class="remove" data-ref="remove">
+      Quitar<span class="visually-hidden"> {name}</span>
+    </button>
+  </div>
+  <div class="numbers">
+    <p class="price" data-ref="price">
+      {formatPrice(price)}
+    </p>
+    <div class="stepper" role="group" aria-label={`Cantidad de ${name}`}>
+      <button type="button" class="step" aria-label="Uno menos" data-ref="less">
+        −
+      </button>
+      <span data-ref="quantity">1</span>
+      <button type="button" class="step" aria-label="Uno más" data-ref="more">
+        +
+      </button>
+    </div>
+  </div>
+</li>
+
+<style>
+  .line {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 18px;
+    align-items: center;
+    border-bottom: 1px solid var(--color-line);
+    padding: 16px 0;
+  }
+
+  .thumb {
+    width: 64px;
+    height: 88px;
+    object-fit: contain;
+  }
+
+  .name {
+    font: 600 17px / 1.3 var(--font-body);
+    letter-spacing: 0;
+  }
+
+  .options,
+  .remove {
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  .remove {
+    min-height: 32px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .numbers {
+    display: grid;
+    justify-items: end;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--color-line);
+  }
+
+  .step {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .step:disabled {
+    color: #a39b8c;
+    cursor: default;
+  }
+</style>

@@ -1,0 +1,124 @@
+---
+import { LOOKS } from '../../data/looks';
+import { PRODUCTS } from '../../data/products';
+import Button from '../ui/Button.astro';
+import Photo from '../ui/Photo.astro';
+import BagLine from './BagLine.astro';
+---
+
+<section class="view" data-section="bag" data-view="bag" aria-label="Bolsa" hidden>
+  <div class="model">
+    {LOOKS.map(({ image }) => (
+      <Photo
+        name={image}
+        widths={[320, 480]}
+        sizes="(width < 900px) 1px, 27vw"
+        data-ref="model"
+        hidden
+      />
+    ))}
+  </div>
+  <div class="order">
+    <header class="heading">
+      <h2 tabindex="-1" data-ref="title">
+        Tu bolsa
+      </h2>
+      <p class="count" data-ref="count">
+        00
+      </p>
+    </header>
+    <p class="empty" data-ref="empty">
+      Todavía está vacía. Empieza por un look y arma el tuyo.
+    </p>
+    <ul data-ref="lines"></ul>
+    <div class="summary" data-ref="summary">
+      <p class="subtotal">
+        <span>Subtotal</span> <strong data-ref="subtotal"></strong>
+      </p>
+      <Button variant="accent" data-ref="checkout">
+        Finalizar compra
+      </Button>
+      <p class="note" role="status" data-ref="note"></p>
+    </div>
+    <Button variant="outline" href="#looks">
+      Seguir comprando
+    </Button>
+  </div>
+  {PRODUCTS.map((product) => (
+    <template data-template={product.id}>
+      <BagLine product={product} />
+    </template>
+  ))}
+</section>
+
+<style>
+  .view {
+    display: grid;
+    grid-template-columns: 1fr minmax(320px, 520px);
+    gap: clamp(24px, 6vw, 110px);
+    align-items: center;
+    width: min(100%, 1240px);
+    margin: 0 auto;
+    padding: 24px var(--page-margin);
+  }
+
+  .model img {
+    width: auto;
+    height: clamp(420px, calc(100svh - var(--header-height) - 60px), 780px);
+    margin-left: auto;
+  }
+
+  .order {
+    display: grid;
+    gap: 16px;
+  }
+
+  .heading,
+  .subtotal {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .heading {
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 14px;
+  }
+
+  .count {
+    color: var(--color-accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .empty,
+  .note {
+    color: var(--color-muted);
+  }
+
+  .summary {
+    display: grid;
+    gap: 14px;
+  }
+
+  .note:empty {
+    display: none;
+  }
+
+  .subtotal {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  @media (width < 900px) {
+    .view {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      padding-bottom: 40px;
+    }
+
+    .model {
+      display: none;
+    }
+  }
+</style>
